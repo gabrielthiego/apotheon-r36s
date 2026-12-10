@@ -1,0 +1,11 @@
+# Arquivos do jogo (nunca versionar)
+gamedata/
+Content/
+*.xnb
+*.xwb
+*.ogv
+*.exe
+*.dll
+*.so
+*.zip
+*.squashfs
