@@ -117,6 +117,14 @@ Cada mudança segue o mesmo protocolo, registrado dia a dia em
 Regra das três versões: sempre existem a versão base (só abre), a versão
 atual aprovada (cópia de segurança) e a versão sendo modificada.
 
+## Imagens e vídeos
+
+Comparações antes/depois (cor, itens, menu, HUD), o estado em 18/12 e
+vídeos curtos do fogo antes e da travessia da vila depois da luz zero estão
+em [`docs/media.md`](docs/media.md).
+
+![Estado em 18/12](docs/media/estado-18dez.svg)
+
 ## Próximos passos
 
 1. Atlas do HUD em ASTC 8x8 no mesmo tamanho (maior vilão de RAM restante;
