@@ -11,61 +11,65 @@ aparelho a cada etapa.
 > distribui ou substitui os arquivos do jogo — só documentação técnica e o
 > launcher do port.
 
-## Estado atual (18 de dezembro de 2026)
+## Estado atual (21 de dezembro de 2026)
 
-O jogo está **jogável e fluido na Vila de Dion**, a área aberta usada como
-bancada de teste. Os avanços decisivos, em ordem de impacto:
+O port está **jogável no R36S**, com Dion, Ágora e floresta de Artemis
+testados manualmente depois do fechamento das otimizações principais. A
+entrada e a saída de salas foram relatadas como quase instantâneas no último
+teste, com lag residual principalmente na cascata de ativação de muitos
+seres. Poseidon completo, Acrópole e variantes de sistema ainda precisam de
+prova em hardware.
 
-1. **Iluminação dinâmica desligada (estilo FEZ).** Foi o maior salto do port.
-   O jogo executava cerca de 17 passes de luz por frame, pintando
-   aproximadamente **14,8× a área da tela** só em iluminação. Um shim de
-   resolução (ver abaixo) ganhou uma chave de luz; na posição desligada, os
-   alvos de luz são alocados em 4×4 e os draws/blits para esses alvos são
-   ignorados. A cena continua legível, a tocha continua iluminando e
-   pulsando, e a sensação de fluidez na mão melhorou de forma clara
-   (correndo na vila ~14 FPS médios, combate ~12, com sensação melhor que os
-   números sugerem).
-2. **Resolução virtual 1280×720, desenho real 640×360 ("640 fake").** Inspirado
-   nos ports de Well Dweller e Crypt Custodian (runtime PortCompat): o jogo
-   calcula layout, HUD e fontes como se a tela fosse 1280×720 — HUD discreto
-   nos cantos, roda do zodíaco inteira — mas rasteriza de verdade em
-   640×360, um quarto dos pixels. Quem faz isso é um shim `LD_PRELOAD`
-   restrito à pasta do jogo, que escala viewport/scissor e a apresentação
-   para o painel 640×480.
-3. **Cortes invisíveis de memória.** Com a luz desligada, várias texturas
-   deixaram de ser lidas por qualquer passe e puderam encolher sem mudança
-   visual: bumpmaps (relevo), texturas de luz (8,0 MB → 32 KB de payload),
-   ruído/blur, névoa zerada (sprite gigante com overdraw contínuo) e amostra
-   de minimapa aprovada. Resultado medido: o swap, que subia de 129 para
-   186 MB em menos de um minuto e travava o aparelho na transição para a
-   vila, acalmou para 26→44 MB; a memória livre subiu de 135–151 MB para
-   166–211 MB (RSS do processo ~663 MB).
-4. **Áudio leve.** O jogo abre o áudio duas vezes; um `dmix` do ALSA contido
-   na pasta do jogo resolve a colisão sem tocar no sistema. A variante atual
-   remove a conversão de taxa 44100→48000 Hz (as fontes do jogo são
-   44100 Hz), trabalho invisível nas duas aberturas. Som aprovado de ouvido,
-   incluindo o som do EmulationStation ao sair.
-5. **Efeitos essenciais a 25%.** Depois de um teste diagnóstico com todas as
-   partículas zeradas (o jogo ficou seco demais), os efeitos que dão
-   identidade ao combate voltaram a 25% das partículas vivas estimadas:
-   fogo, chama da tocha (com piso mínimo para não sumir na mão), trilha da
-   espada, espada girando arremessada, faísca, quebra de arma/escudo, cura e
-   energia. Névoa, fumaça, sangue, fumacinha de morte e o papelzinho de
-   alerta dos inimigos seguem desligados por decisão de projeto: tudo que
-   não é necessário sai; só volta se sobrar folga, e aí primeiro o fogo.
+Os avanços decisivos, em ordem de impacto:
+
+1. **Bancos de áudio em streaming.** Três bancos XACT eram lidos inteiros e
+   fixados na RAM: Ambient, Wave Bank e Vocals_Action, aproximadamente
+   **326 MB**. A conversão para streaming tirou essa memória fixa do processo;
+   na etapa medida, o jogo caiu de cerca de **757 MB para 440 MB** e o swap
+   de **276 MB para 0**.
+2. **Iluminação dinâmica desligada, estilo FEZ.** O jogo executava cerca de
+   17 passes de luz por quadro, pintando aproximadamente **14,8× a área da
+   tela**. Com a luz desligada no shim, a cena continua legível, a tocha
+   ilumina e pulsa, e névoa, relevo e texturas de luz puderam sair ou
+   encolher sem mudança visual relevante.
+3. **Resolução virtual 1280×720, desenho real 640×360 ("640 fake").** O jogo
+   calcula layout, HUD e fontes como se a tela fosse 1280×720, mas rasteriza
+   um quarto dos pixels. Um shim `LD_PRELOAD` restrito à pasta do jogo escala
+   viewport/scissor e apresentação para o painel 640×480.
+4. **Planificação de texturas do jogo inteiro.** Censo de 112 níveis, atlas
+   ASTC 8×8, texturas soltas seguras pela metade com compensação de escala
+   em todos os XMLs afetados, 113 minimapas em 1/8, menu/splash menores e
+   seamaps de Poseidon instalados.
+5. **Memória e ritmo.** GC apertado, variáveis `MALLOC_*`, coleta somente
+   após transição de sala assentar, pré-aquecimento dos bancos de combate e
+   apresentação limitada a 30 FPS alinhada à tela de 60 Hz.
+6. **Cascata de ativação desencontrada.** Tempos de procura por classe entre
+   0,19 e 0,31 s, média preservada, templo dos faunos e cachorros/classes
+   esquecidas tratados sem remover pessoas ou animais.
+7. **Português brasileiro.** Legendas arcaicas para diálogos e gestos,
+   balões de fundo ilegíveis removidos mantendo voz e diálogos importantes,
+   e 17 placas do tutorial traduzidas com as letras das próprias placas.
+
+A linha completa, desde o primeiro boot, com defeito, correção, ganho e
+origem de cada técnica, está em
+[`docs/linha-do-tempo.md`](docs/linha-do-tempo.md). O relatório técnico
+detalhado está em [`docs/relatorio-tecnico.md`](docs/relatorio-tecnico.md).
 
 ### Problemas conhecidos
 
-- **Piscar nas junções do cenário** (escadas, pilastras, janelas, bordas):
-  arte grande reduzida no desenho 640×360 sem mipmap gera aliasing temporal
-  nas linhas finas. ASTC mais forte nas 159 peças de junção não curou;
-  pré-filtro dessas peças é o próximo passo planejado.
-- **Engasgo ao ser detectado por vários inimigos**: a ativação em cascata
-  (IA, física, animação, som) satura a CPU. Não é o papelzinho de alerta em
-  si. Cortar IA/radar mudaria o gameplay, então não é feito.
-- **Áudio ainda é o maior custo de CPU restante** (threads de áudio somando
-  ~30–50% nos instantâneos). Um período de ALSA maior está preparado e não
-  instalado; o critério é o ouvido (risco de atraso no som do golpe).
+- **Cascata residual:** muitos animais na floresta e trechos com fogo/barco
+  ainda podem engasgar quando vários seres ativam alerta, fala, caminho e
+  ataque juntos.
+- **Alvo inacessível:** cachorros ou guardas que veem o jogador sem alcançar
+  podem recalcular caminho repetidamente.
+- **Coleta automática de armadura:** pequeno engasgo perceptível, embora o
+  efeito já esteja a 25%; pacote mais leve preparado e não instalado.
+- **Acabamento visual:** tocha sem chama visível em alguns ambientes
+  fechados, luz opaca perto de parede, fumaça em grupos e linhas/costuras
+  pulsando.
+- **Provas pendentes:** Poseidon completo, Acrópole, compatibilidade com
+  variantes de sistema e receita de conversão em instalador único a partir
+  de um depot puro.
 
 ## Como o port funciona
 
@@ -119,23 +123,25 @@ atual aprovada (cópia de segurança) e a versão sendo modificada.
 
 ## Imagens e vídeos
 
-Comparações antes/depois (cor, itens, menu, HUD), o estado em 18/12 e
-vídeos curtos do fogo antes e da travessia da vila depois da luz zero estão
-em [`docs/media.md`](docs/media.md).
+Comparações antes/depois, galeria organizada das 45 fotos de teste, pôsteres
+dos vídeos, vídeos curtos animados, placas do tutorial em português e a foto
+do R36S ao lado do Steam Deck na mesma cena da vila estão em
+[`docs/media.md`](docs/media.md).
 
-![Estado em 18/12](docs/media/estado-18dez.svg)
+![R36S ao lado do Steam Deck](docs/media/comparacao-steam-deck-r36s.svg)
 
 ## Próximos passos
 
-1. Atlas do HUD em ASTC 8x8 no mesmo tamanho (maior vilão de RAM restante;
-   ícone borrado, mas aparecendo).
-2. Áudio com período maior, se o ouvido aprovar.
-3. Fogo a 50% só na família, usando a folga dos cortes invisíveis.
-4. Validação fora da Vila de Dion: Artemis (floresta, teto de partículas),
-   Hades, Zeus, Ares, Ágora e o barco.
-5. Minimapas restantes (113) no mesmo encolhimento da amostra aprovada.
-6. Legenda em português brasileiro (piloto da primeira fase pronto, não
-   instalado) e, aprovada a legenda, dublagem.
+1. Prova completa de Poseidon: barco, mapa do mar, ilha do cavalo, castelo
+   que enche por válvulas e cena do gigante.
+2. Medição da Acrópole, área com muitos personagens, itens e salas.
+3. Compatibilidade com variantes de sistema do R36S e aparelhos próximos.
+4. Fechar a receita de conversão em instalador único, sem distribuir
+   arquivos do jogo.
+5. Acabamento visual: tocha em ambiente fechado, luz de parede, fumaça e
+   coleta de armadura, sempre sem pesar no combate.
+6. Menu, itens, objetivos, dicas e vídeos em português como etapa separada;
+   dublagem somente se as amostras alcançarem interpretação convincente.
 
 ## Instalação (resumo)
 
@@ -144,13 +150,16 @@ em [`docs/media.md`](docs/media.md).
 2. Transfira o conteúdo do depot para o R36S em
    `/roms/ports/apotheon/gamedata/` (sem `lib64/` x86-64 e sem o binário
    x86-64).
-3. Copie `Apotheon.sh` para `/roms/ports/Apotheon.sh` e as libs ARM64 do
-   FEZ para a pasta do port.
-4. Converta as texturas para ASTC conforme as regras acima antes de jogar,
-   ou o jogo morre por falta de memória na primeira fase.
+3. Copie o launcher do port para `/roms/ports/Apotheon.sh` e as libs ARM64
+   do ambiente FEZ para a pasta do port.
+4. Aplique a receita de conversão documentada antes de jogar. Um depot puro
+   sem conversão de texturas, streaming de áudio e shim não reproduz o
+   estado testado e pode morrer por falta de memória.
 
-O passo a passo completo, com os erros e as correções de cada dia, está em
-[`docs/historico.md`](docs/historico.md) e nos relatórios em `docs/`.
+O passo a passo histórico, com erros e correções de cada dia, está em
+[`docs/historico.md`](docs/historico.md), na
+[`linha do tempo técnica`](docs/linha-do-tempo.md) e no
+[`relatório técnico`](docs/relatorio-tecnico.md).
 
 ## Créditos
 

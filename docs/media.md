@@ -23,6 +23,29 @@ sem ASTC, e depois os 248 arquivos restantes da família GameObjects.
 
 ![Comparação do barco](media/comparacao-barco.svg)
 
+### Fundo quadruplicado: texhalf nos Brushes (16/12)
+
+Erro registrado com foto: para aliviar o cenário, 677 texturas da família
+Brushes foram encolhidas pela metade (texhalf) com ASTC. O jogo ficou bem
+fluido, mas o fundo quadruplicou — proas de navio multiplicadas, instrução
+de rolamento (ROLL) repetida 4x e quatro Zeus no fundo, além de árvores,
+janelas, frontões e cavalos em 2x2.
+
+A causa, provada nos arquivos das fases: cada peça de cenário tem tamanho
+em unidades do mundo e a textura original mede exatamente 24 pixels por
+unidade. O jogo desenha a peça no tamanho do mundo e amostra a textura
+nessa escala fixa de 24 px/unidade, com repetição. Textura pela metade
+repete 2x em cada eixo — 2x2, exatamente as fotos. Não era defeito da
+conversão: texhalf não serve para família desenhada assim, e nenhuma
+família ganha texhalf sem antes conferir como ela é desenhada.
+
+A correção: Brushes em tamanho cheio com ASTC 8x8 — dimensões originais de
+volta (sem repetição) com peso praticamente igual ao texhalf (28,48 MB
+contra 28,41 MB nas 677). Teste pequeno com 33 amostras dos lugares das
+fotos, depois os 677 convertidos; fundo único confirmado no aparelho.
+
+![Fundo quadruplicado: proas, ROLL 4x e quatro Zeus](media/fundo-quadruplicado.svg)
+
 ### Menu: cor e proporção
 
 À esquerda, o menu de 10/12 com metade azul. À direita, 16/12, arte inteira
@@ -71,3 +94,40 @@ O mapa da área aparece ao sair de uma porta, inteiro e legível, mesmo com a
 amostra de minimapa encolhida instalada.
 
 ![Vídeo mapa de Dion](media/video-mapa-dion.svg)
+
+
+## R36S ao lado do Steam Deck
+
+Mesma cena da vila nos dois aparelhos. O Steam Deck serve como referência
+visual e de layout de controles; o R36S roda o port com desenho real
+640×360, luz dinâmica desligada, efeitos a 25% e texturas planificadas.
+
+![R36S ao lado do Steam Deck](media/comparacao-steam-deck-r36s.svg)
+
+## Placas do tutorial em português
+
+17 placas `tutorial-*-gamepad` traduzidas recompondo os títulos com letras
+das próprias placas originais. Botões do mapeamento final foram preservados.
+
+![Placas do tutorial em português](media/placas-tutorial-pt.svg)
+
+## Galeria completa de fotos de teste
+
+Folhas de contato das 45 fotos registradas durante o desenvolvimento, em
+ordem de arquivo. Elas documentam menu azul, telas escuras/verdes, barco,
+comparações com o Steam Deck, HUD enorme, fundo quadruplicado e correções.
+
+![Galeria de fotos 1](media/galeria-fotos-1.svg)
+
+![Galeria de fotos 2](media/galeria-fotos-2.svg)
+
+![Galeria de fotos 3](media/galeria-fotos-3.svg)
+
+## Vídeos registrados
+
+Folha de contato com os pôsteres dos vídeos de teste. Os vídeos curtos
+animados acima são os trechos incorporados ao repositório; os vídeos longos
+originais não são distribuídos aqui por tamanho, e nenhum deles contém
+arquivos do jogo para instalação.
+
+![Galeria de vídeos](media/galeria-videos.svg)

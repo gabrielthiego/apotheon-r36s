@@ -73,7 +73,9 @@ uma estratégia escrita com estado congelado, hipóteses e critério por etapa.
   677 Brushes em tamanho cheio com ASTC 8x8 (mesmo payload do texhalf,
   sem repetir), testado primeiro em 33 amostras visíveis. Fundo único e
   correto confirmado no aparelho. Regra que ficou: nenhuma família ganha
-  texhalf sem antes conferir como ela é desenhada.
+  texhalf sem antes conferir como ela é desenhada. Fotos do erro (proas
+  quadruplicadas, ROLL 4x, quatro Zeus) em
+  [media.md](media.md#fundo-quadruplicado-texhalf-nos-brushes-1612).
 
 ## 17 de dezembro — fogo, 640 fake, partículas e névoa
 
@@ -155,9 +157,61 @@ O dia do salto. Estado final descrito no README; aqui, a sequência.
 - Declarar algo conferido sem conferir: cor quando a mudança é de imagem,
   fonte inteira antes de afirmar presença/ausência.
 
+## 19 de dezembro — interface, cenário e memória
+
+- HUD e minimapa reduzidos aprovados; atlas de humanos e criaturas em ASTC
+  8×8 preservando dimensão; mapa automático desligado e mapa manual intacto.
+- Cenário da primeira fase pela metade com compensação de escala, itens mais
+  legíveis, contraste e borda fina do personagem.
+- Fumaça leve em fluxo, chama pura e explosão aprovadas depois do custo de
+  estreia; prefilter de junções corrigiu linhas, mas saiu no mesmo dia por
+  sensação de peso.
+- GC apertado e sonda residente: RSS de cerca de 725 MB para 656 MB na
+  medição da etapa.
+- Botões invertidos para o layout do Steam Deck e placas de gatilho do
+  tutorial corrigidas.
+
+## 20 de dezembro — streaming, cascata e replicação
+
+- Variáveis `MALLOC_*` aprovadas em Dion e Ágora.
+- Descoberta principal: Ambient, Wave Bank e Vocals_Action eram lidos
+  inteiros e fixados na RAM, aproximadamente 326 MB. Conversão para
+  streaming derrubou memória e swap; foi o maior ganho do port.
+- Replicação da receita: 110 minimapas restantes em 1/8, Brushes do resto,
+  luz pela metade e estátuas da Ágora.
+- Pássaro comum da floresta com varredura de 1 s, sem tocar nos animais
+  lendários de caça.
+- Trava de apresentação a 30 FPS deu ritmo constante, mas não curou a queda
+  da cascata.
+- Diagnóstico fechado por duas passagens no mesmo trecho: o custo é repetido
+  na ativação de cada ser, não apenas estreia de som ou JIT.
+- Patch manual de IL quebrou duas vezes, foi restaurado e suspenso; a rota
+  passou a ser dados XML e shim nativo.
+- Tempos de procura desencontrados em 210 classes melhoraram a floresta sem
+  remover seres.
+- Cachorros da casa04, templo dos faunos, plantas quebráveis e alvo
+  inacessível foram investigados e separados entre grosso, detalhes e
+  acabamento.
+
+## 21 de dezembro — coleta, pré-aquecimento e fechamento
+
+- Coleta em transição de sala instalada e medida: retornos de
+  aproximadamente 32 MB e 22 MB nas primeiras trocas, swap zero e
+  carregamento Ágora→Artemis mais rápido em teste.
+- Pré-aquecimento de Wave Bank e Vocals_Action: 110,5 MB lidos em cerca de
+  5,5 s, zero falhas, sem alterar som.
+- Menu/splash menores instalados, 19/19 arquivos conferidos.
+- Censo de 112 níveis e fechamento aplicado: resto planificado, seamaps de
+  Poseidon, legendas PT-BR, balões de fundo fora, templo dos faunos e
+  cachorros/classes esquecidas.
+- Placas do tutorial traduzidas: 17/17, md5 conferido.
+- Vídeo de abertura e créditos testados; reiniciar missão não chama vídeo,
+  portanto a legenda não tinha removido vídeo algum.
+- Backups antigos removidos do cartão depois da cópia de segurança: pasta do
+  jogo de 3,8 GB para 1,1 GB e cartão com 12 GB livres.
+
 ## Próximos passos
 
-Atlas do HUD em ASTC 8x8 mesmo tamanho → áudio com período maior (critério:
-ouvido) → fogo a 50% só na família → validação fora de Dion (Artemis,
-Hades, Zeus, Ares, Ágora, barco) → minimapas restantes → legenda PT-BR
-piloto → dublagem. Uma variável por vez, com backup e restaurador.
+Poseidon completo → Acrópole → compatibilidade com variantes de sistema →
+receita de conversão em instalador único → acabamento visual sem pesar no
+combate. Uma variável por vez, com backup e restaurador.
