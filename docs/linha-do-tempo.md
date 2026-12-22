@@ -81,6 +81,23 @@ segurança: de 3,8 GB para 1,1 GB no aparelho, liberando aproximadamente
 2,7 GB do cartão. Isso é organização do cartão, não ganho de desempenho do
 jogo.
 
+## Noite de 21/12 — sequência final
+
+| Etapa | Defeito | Correção | Ganho medido | Origem |
+|---|---|---|---|---|
+| NoLighting | Hipótese de custo de luz residual e tocha sem chama | Testado ligado e revertido | Nenhum: boticário todo aceso, chama igual, engasgo de Dion igual; sonda 300–334 MB, swap 0 | Documento de revisão do Bruno Alves |
+| FNA 500 → 50 ms | Congelamento longo quando muitos seres ativam juntos | Trava de recuperação do FNA reduzida | Sessão de 22 min: maior engasgo 238 ms, 3 quadros acima de 200 ms; congelamento virou câmera lenta curta | Documento de revisão do Bruno Alves |
+| Espera de caminho 0,1 → 0,02 | "Bayblade": alvo inacessível recalculando caminho sem parar | Espera entre recálculos reduzida no executável | Instalado e testado junto do conjunto; sem medição isolada | Documento de revisão do Bruno Alves |
+| Shim v13 vblank | Ritmo da trava de 30 FPS por relógio | Espera de vblank do DRM com retorno automático ao relógio | Na sessão da floresta o ioctl falhou e valeu o relógio da v12; ganho da sessão não veio do vblank | Documento de revisão do Bruno Alves |
+| Cache de textura GetData | Engasgo ao coletar item | Cache gerado com Mono.Cecil, só `AddEntity` alterado | Floresta: RSS 385–398 MB, swap 0, maior engasgo 124,8 ms, nenhum acima de 200 ms | Documento de revisão do Bruno Alves |
+
+Resultado do conjunto na mão: jogo completamente jogável, câmera lenta
+mal perceptível, FPS numérico baixo em cena pesada (floresta 12–13, Ágora
+16–18, Dion 15–16) e aparelho quente a 81–82 °C segurando desempenho.
+Trabalho pesado encerrado nesta versão; o arquivo de atualização do delta
+da noite não entra neste repositório por conter binários modificados do
+jogo.
+
 ## Técnicas por origem
 
 - **FEZ:** bibliotecas ARM64 FNA/FAudio e luz dinâmica desligada.

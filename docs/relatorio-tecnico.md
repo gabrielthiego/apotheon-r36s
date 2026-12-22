@@ -690,3 +690,64 @@ As decisões estruturais mais importantes foram:
 9. Legendas completas em português.
 
 Antes da distribuição ampla, os bloqueios reais são a reprodutibilidade do pacote de teste e as provas de Poseidon/Acrópole/compatibilidade. O episódio do vídeo foi resolvido em 21/12 (não há vídeo por missão; abertura e créditos tocam). O efeito de coleta de armadura é um refinamento de fluidez, não um bloqueio estrutural, mas deve ser medido com o teste discriminador descrito acima.
+
+---
+
+## 16. Adendo — noite de 21/12/2026 (sequência final)
+
+Depois da conclusão acima, foi aplicada, um item por vez e com teste na
+mão entre eles, a sequência sugerida por documento de revisão do Bruno
+Alves. Registro do resultado de cada item:
+
+1. **NoLighting: testado e rejeitado.** Cenário do boticário todo aceso,
+   chama da tocha continuou sem aparecer em lugar fechado e o engasgo de
+   Dion perto do barco/fogo ficou igual. Revertido; o launcher força
+   `<NoLighting>false</NoLighting>`. Sonda do teste entre 300 e 334 MB,
+   swap 0: o engasgo restante é CPU da cascata com fogo, não memória. O
+   item 1 da enumeração de defeitos (tocha sem chama) segue aberto.
+2. **Trava de recuperação do FNA 500 → 50 ms: aprovada.** É a alteração
+   que mais mudou a sensação: o congelamento longo de recuperação quando
+   muitos seres ativam juntos virou câmera lenta curta. Sessão de 22 min
+   com maior engasgo de 238 ms e só 3 quadros acima de 200 ms.
+3. **Espera de recálculo de caminho 0,1 → 0,02: instalada**, contra o
+   "bayblade" do item 6 da enumeração. Sem medição isolada; a decisão de
+   baixar o tempo de procura dos humanos (cerca de 13 s para 6 s) continua
+   pendente e é separada deste pacote.
+4. **Shim `fake640` v13 com vblank: instalado, com ressalva.** Na sessão
+   da floresta o log registrou `VBLANK ioctl falhou, trava por relogio`,
+   ou seja, o vblank não estava ativo e valeu a trava por relógio da v12.
+   Investigar por que o ioctl falhou antes de atribuir ganho ao vblank.
+5. **Cache de textura no `GetData`: instalado.** Gerado com Mono.Cecil
+   sobre o executável já com a espera de caminho; conferência offline
+   mostrou só `AddEntity` alterado, com 2 chamadas de `GetData`
+   redirecionadas para leitura em cache, e instalador/restaurador
+   simulados byte a byte antes. Floresta depois do cache: RSS de
+   385–398 MB, swap do jogo 0, maior engasgo de 124,8 ms, 6 quadros acima
+   de 100 ms e nenhum acima de 200 ms; coleta de itens sem engasgar
+   tanto. Isso responde em parte à pergunta 5 da seção 14 para o caminho
+   de coleta, sem validar a rota ASTC→RGBA sob demanda do item 18.
+
+Sensação na mão depois do conjunto: jogo completamente jogável, câmera
+lenta mal perceptível no controle, mesmo com FPS numérico baixo em cena
+pesada (floresta 12–13, Ágora 16–18 com pior 1% perto de 11, Dion 15–16)
+e aparelho quente (81–82 °C na sonda, tela quente). Julgar cena pesada
+com o aparelho frio.
+
+Observação em aberto: numa mesma sessão apareceram um fauno vivo só com
+as pernas, que se despedaçou ao ser morto por um lobo, e um cervo morto
+completamente desconjuntado. Vblank e espera de caminho não explicam
+corpos; a câmera lenta do FNA pode só tornar a física original mais
+visível. Critério combinado: 2 ocorrências em sessão longa apontam para
+o jogo original; 3 ou mais por sessão, ou fauno vivo pela metade
+repetido, vira defeito a caçar, com foto/vídeo.
+
+Encerramento: o trabalho pesado foi dado por encerrado nesta versão, que
+é a referência e praticamente a final; daqui em diante só correção de
+defeito e acabamento direto sobre ela. Para quem já tinha instalado o
+pacote da tarde de 21/12 foi montado um arquivo de atualização só com o
+delta da noite (3 arquivos, instalador com conferência de md5 da base,
+backup único e restaurador, simulado fora do aparelho). Esse arquivo não
+é publicado neste repositório porque contém `FNA.dll` e `Apotheon.exe`
+modificados; aqui ficam documentação e medições. Seguem abertas as
+provas de Poseidon completo, Acrópole (ainda não alcançada no save de
+referência) e compatibilidade com DarkOS for Clones e DarkOS RE.

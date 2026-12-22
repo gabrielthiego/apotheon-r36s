@@ -210,6 +210,45 @@ O dia do salto. Estado final descrito no README; aqui, a sequência.
 - Backups antigos removidos do cartão depois da cópia de segurança: pasta do
   jogo de 3,8 GB para 1,1 GB e cartão com 12 GB livres.
 
+## 21 de dezembro (noite) — sequência final e encerramento do trabalho pesado
+
+Ordem sugerida por documento de revisão do Bruno Alves, aplicada um item
+por vez, com teste na mão entre eles:
+
+- `NoLighting` testado e rejeitado: cenário do boticário todo aceso, chama
+  da tocha continuou sem aparecer em lugar fechado e o engasgo de Dion
+  descendo para o barco perto do fogo ficou igual. Revertido no mesmo dia;
+  o launcher volta a forçar `<NoLighting>false</NoLighting>`. Sonda do
+  teste: 300–334 MB, swap 0 — o engasgo é CPU da cascata com fogo, não
+  memória.
+- Trava de recuperação do FNA de 500 para 50 ms instalada, com registro de
+  quedas de quadro ligado. Aprovada na mão com entusiasmo ("era o que
+  faltava"): sessão de 22 min com maior engasgo de 238 ms e só 3 quadros
+  acima de 200 ms; o congelamento longo virou câmera lenta curta.
+- Espera de recálculo de caminho de 0,1 para 0,02 instalada, contra o
+  "bayblade" do alvo inacessível.
+- Shim `fake640` v13 com vblank instalado; na sessão da floresta o log
+  registrou falha do ioctl e retorno automático à trava por relógio da
+  v12, ou seja, o vblank não estava ativo naquela sessão.
+- Cache de textura no `GetData` gerado com Mono.Cecil (só `AddEntity`
+  alterado, 2 chamadas redirecionadas) e instalado. Floresta depois do
+  cache: RSS de 385–398 MB, swap 0, maior engasgo de 124,8 ms, nenhum
+  quadro acima de 200 ms; coleta de itens sem engasgar tanto.
+- FPS numérico em cena pesada continua baixo (floresta 12–13, Ágora 16–18,
+  Dion 15–16), com sensação na mão de jogo normal e câmera lenta mal
+  perceptível. Aparelho a 81–82 °C na sonda: calor segura desempenho.
+- Dois corpos estranhos numa mesma sessão (fauno vivo só com as pernas que
+  se despedaçou ao morrer e cervo morto desconjuntado) ficaram em
+  observação: 2 ocorrências numa sessão longa apontam para a física do
+  jogo original; 3 ou mais por sessão viram defeito a caçar.
+- Trabalho pesado encerrado: a versão atual é a referência e praticamente
+  a final; daqui em diante só correção de defeito e acabamento sobre ela.
+- Arquivo de atualização só com o delta da noite montado para quem já
+  tinha instalado o pacote da tarde (instalador confere md5 da base, faz
+  backup único, restaura sozinho se não bater; simulação fora do aparelho
+  passou). Não publicado neste repositório por conter `FNA.dll` e
+  `Apotheon.exe` modificados.
+
 ## Próximos passos
 
 Poseidon completo → Acrópole → compatibilidade com variantes de sistema →

@@ -14,11 +14,13 @@ aparelho a cada etapa.
 ## Estado atual (21 de dezembro de 2026)
 
 O port está **jogável no R36S**, com Dion, Ágora e floresta de Artemis
-testados manualmente depois do fechamento das otimizações principais. A
-entrada e a saída de salas foram relatadas como quase instantâneas no último
-teste, com lag residual principalmente na cascata de ativação de muitos
-seres. Poseidon completo, Acrópole e variantes de sistema ainda precisam de
-prova em hardware.
+testados manualmente depois do fechamento das otimizações principais e da
+sequência final da noite de 21/12 (abaixo). A entrada e a saída de salas
+foram relatadas como quase instantâneas, o congelamento longo da cascata
+virou câmera lenta curta e a coleta de itens parou de engasgar tanto.
+Poseidon completo, Acrópole e variantes de sistema ainda precisam de prova
+em hardware. O trabalho pesado foi encerrado: daqui em diante, só correção
+de defeito e acabamento sobre esta versão.
 
 Os avanços decisivos, em ordem de impacto:
 
@@ -49,6 +51,39 @@ Os avanços decisivos, em ordem de impacto:
 7. **Português brasileiro.** Legendas arcaicas para diálogos e gestos,
    balões de fundo ilegíveis removidos mantendo voz e diálogos importantes,
    e 17 placas do tutorial traduzidas com as letras das próprias placas.
+8. **Sequência final da noite de 21/12** (ordem sugerida por documento de
+   revisão do Bruno Alves, um item por vez, com teste na mão entre eles):
+   - `NoLighting` testado e **rejeitado** — cenário do boticário todo
+     aceso, chama da tocha continuou sem aparecer em lugar fechado e o
+     engasgo de Dion perto do barco/fogo ficou igual; revertido, o
+     launcher segue forçando `<NoLighting>false</NoLighting>`.
+   - **Trava de recuperação do FNA 500 → 50 ms.** Quando muitos seres
+     ativam de uma vez, o congelamento longo de recuperação vira câmera
+     lenta curta, quase imperceptível. Sessão de 22 min: maior engasgo de
+     238 ms, só 3 quadros acima de 200 ms. Foi a alteração que mais mudou
+     a sensação na mão.
+   - **Espera de recálculo de caminho 0,1 → 0,02**, contra o "bayblade"
+     do ser que vê o jogador mas não alcança e recalcula caminho sem parar.
+   - **Shim `fake640` v13 com vblank:** a trava de 30 FPS tenta esperar o
+     vblank do DRM e, se o ioctl falhar no aparelho, volta sozinha para a
+     trava por relógio da v12 registrando no log — foi o que aconteceu na
+     sessão da floresta, portanto o ganho dessa sessão não veio do vblank.
+   - **Cache de textura no `GetData`** (gerado com Mono.Cecil sobre o
+     executável da espera de caminho, só `AddEntity` alterado): coletar
+     item parou de engasgar tanto. Floresta depois do cache: RSS de
+     385–398 MB, swap 0, maior engasgo de 124,8 ms, nenhum quadro acima
+     de 200 ms.
+   - Resultado na mão: jogo completamente jogável, câmera lenta mal
+     perceptível no controle. O FPS numérico em cena pesada continua
+     baixo (floresta 12–13, Ágora 16–18, Dion 15–16) — o que sumiu foi o
+     congelamento longo. Aparelho quente (81–82 °C na sonda) segura
+     desempenho: julgue cena pesada com ele frio.
+   - Para quem já tinha instalado o pacote da tarde de 21/12 foi montado
+     um arquivo de atualização só com o delta da noite (3 arquivos,
+     instalador com conferência de md5 da base, backup único e
+     restaurador). Ele **não** está neste repositório, porque contém
+     `FNA.dll` e `Apotheon.exe` modificados; aqui ficam só a documentação
+     e as medições.
 
 A linha completa, desde o primeiro boot, com defeito, correção, ganho e
 origem de cada técnica, está em
