@@ -150,5 +150,9 @@ ficou fora desta correção para manter uma variável por vez.
 
 ## Vídeo
 
-Vídeo do teste mostrando o pulo alto e os arremessáveis com o pacote
-original, gravado em 22/12, entra aqui quando for enviado.
+Trecho animado do vídeo gravado em hardware em 22/12, com o pacote
+original: o pulo lança o personagem acima da estátua e dos telhados, a
+câmera perde o chão e mostra só o céu roxo antes da queda. O vídeo
+completo tem 35 segundos; o trecho incorporado aqui tem 12 segundos.
+
+![Vídeo do pulo alto com o pacote original](media/video-pulo-alto-22dez.svg)
