@@ -148,7 +148,9 @@ pulo, que multiplica a velocidade Y por 0,85 por tick e a 30 Hz age metade
 das vezes, foi identificado como possível causa de pulo de toque flutuante e
 ficou fora desta correção para manter uma variável por vez.
 
-## Vídeo
+## Vídeos
+
+### Antes: pulo alto com o pacote original
 
 Trecho animado do vídeo gravado em hardware em 22/12, com o pacote
 original: o pulo lança o personagem acima da estátua e dos telhados, a
@@ -156,3 +158,19 @@ câmera perde o chão e mostra só o céu roxo antes da queda. O vídeo
 completo tem 35 segundos; o trecho incorporado aqui tem 12 segundos.
 
 ![Vídeo do pulo alto com o pacote original](media/video-pulo-alto-22dez.svg)
+
+### Resultado final: floresta de Artemis
+
+Trecho animado de 12 segundos do vídeo de 52 segundos gravado depois da
+correção: travessia da floresta de arco na mão, caça e corrida pelas
+rampas, com o pulo de volta ao normal e a fluidez do pacote mantida.
+
+![Vídeo do resultado final na floresta de Artemis](media/video-resultado-floresta-22dez.svg)
+
+### Resultado final: combate na Ágora
+
+Trecho animado de 12 segundos do vídeo de 82 segundos gravado depois da
+correção: combate com vários inimigos entre as colunas da Ágora, troca
+de armas e efeitos em cena, sem o impulso em dobro do pacote original.
+
+![Vídeo do resultado final em combate na Ágora](media/video-resultado-agora-22dez.svg)
