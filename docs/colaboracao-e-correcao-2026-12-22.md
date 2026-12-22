@@ -174,3 +174,12 @@ correção: combate com vários inimigos entre as colunas da Ágora, troca
 de armas e efeitos em cena, sem o impulso em dobro do pacote original.
 
 ![Vídeo do resultado final em combate na Ágora](media/video-resultado-agora-22dez.svg)
+### Versão final em vídeo (qualidade real)
+
+Os trechos animados acima rodam a poucos quadros por segundo e fazem o
+jogo parecer mais lento do que é. Os vídeos abaixo são recortes dos
+originais na velocidade e qualidade reais da gravação, mostrando a
+versão final rodando lisa:
+
+- [Floresta de Artemis, versão final](media/video-final-floresta-22dez.mp4)
+- [Combate na Ágora, versão final](media/video-final-agora-22dez.mp4)
