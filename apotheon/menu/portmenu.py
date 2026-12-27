@@ -417,6 +417,8 @@ class Menu:
         self.status = ("checking", None)
         try:
             self.new = self.p.check(); self.status = ("new", self.new["version"]) if self.new else ("latest", None)
+            if self.new and self.view[1] and self.view[1][0][0] == "start":
+                self.update()   # atualizacao automatica: achou versao nova, abre a tela de instalar sozinho
         except Fail as e:
             say("update check:", e); self.status = ("offline" if e.key == "e_net" else "nofeed", None); self.why = e
         except (ValueError, KeyError, TypeError) as e:
