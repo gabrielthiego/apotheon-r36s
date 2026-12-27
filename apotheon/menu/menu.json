@@ -1,0 +1,26 @@
+{
+ "port": "apotheon",
+ "title": "Apotheon",
+ "version": "1.0",
+ "build": 1,
+ "folder": "apotheon",
+ "accent": "#800020",
+ "feed": "https://raw.githubusercontent.com/gabrielthiego/apotheon-r36s/main/updates/apotheon.json",
+ "log_url": "",
+ "logs": [
+  "log.txt",
+  "fake640.log",
+  "menu.txt"
+ ],
+ "keep": [
+  "gamedata",
+  "savedata",
+  "port.env",
+  "keepes",
+  "nomenu",
+  "menu.cfg",
+  "log.txt",
+  "fake640.log",
+  "audio_wait.log"
+ ]
+}
