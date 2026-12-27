@@ -1,19 +1,17 @@
 {
  "port": "apotheon",
- "version": "1.0",
- "build": 1,
- "url": "https://github.com/gabrielthiego/apotheon-r36s/releases/download/apotheon-1.0/Apotheon-1.0.zip",
- "size": 1241753,
- "sha256": "86bcc04d7e7f648b885196ee8d99df1c906aeccb1bc00d745c670222f1cfdef0",
+ "version": "1.1",
+ "build": 2,
+ "url": "https://github.com/gabrielthiego/apotheon-r36s/releases/download/apotheon-1.1/Apotheon-1.1.zip",
+ "size": 1241754,
+ "sha256": "07ddfd07fd8f08396948f9ed18f61ab9e1da6b5273a561ceb6a14e586b581ae0",
  "notes": {
   "pt": [
-   "Menu antes do jogo com atualizacao pelo GitHub",
-   "Sistema do Eastward do Bruno Alves, adaptado",
+   "Teste do caminho de atualizacao pelo menu",
    "Saves e dados do jogo nunca sao tocados"
   ],
   "en": [
-   "Pre-game menu with GitHub updates",
-   "Bruno Alves' Eastward system, adapted",
+   "Update path test through the menu",
    "Saves and game data are never touched"
   ]
  },
