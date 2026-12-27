@@ -1,17 +1,17 @@
 {
  "port": "apotheon",
- "version": "1.2",
- "build": 3,
- "url": "https://github.com/gabrielthiego/apotheon-r36s/releases/download/apotheon-1.2/Apotheon-1.2.zip",
- "size": 1241545,
- "sha256": "d568ffc6fbbdca34b69ab4ce0ca86dae50c8e49873a229291410a058e9fdc63d",
+ "version": "1.3",
+ "build": 4,
+ "url": "https://github.com/gabrielthiego/apotheon-r36s/releases/download/apotheon-1.3/Apotheon-1.3.zip",
+ "size": 1241866,
+ "sha256": "7417fe47a354418bf32a518d24edc93ea91a78fe73e0720d457d11d03fb4d02a",
  "notes": {
   "pt": [
-   "O menu procura a versao mais nova sozinho ao abrir e abre a tela de instalacao",
+   "O menu procura a release mais recente no GitHub, nao um numero",
    "Saves e dados do jogo nunca sao tocados"
   ],
   "en": [
-   "The menu checks for the newest version on open and shows the install screen",
+   "The menu checks the latest GitHub release, not a number",
    "Saves and game data are never touched"
   ]
  },

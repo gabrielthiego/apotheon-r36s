@@ -123,6 +123,22 @@ class Port:
         if f.get("port") != self.c["port"]:
             raise Fail("e_other", "feed")
         self.feed = f
+        # A verdade e a release mais recente (latest) no GitHub, nao um numero
+        # de construcao controlado na mao: se a latest e diferente da instalada
+        # e o feed aponta para ela, ha atualizacao. Sem resposta da API, cai
+        # para a comparacao de construcao como reserva.
+        try:
+            parts = f["url"].split("/")
+            repo = "/".join(parts[3:5])
+            with request("https://api.github.com/repos/%s/releases/latest" % repo,
+                         headers={"Accept": "application/vnd.github+json"}) as r:
+                latest = json.loads(r.read(200000).decode("utf-8"))
+            tag = latest.get("tag_name", "")
+            newest = tag.rsplit("-", 1)[-1] if "-" in tag else tag.lstrip("v")
+            if newest and newest == f["version"]:
+                return f if newest != self.c["version"] else None
+        except Exception as e:
+            say("latest check:", repr(e))
         return f if int(f["build"]) > int(self.c["build"]) else None
 
     def target(self, rel):
